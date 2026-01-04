@@ -14,7 +14,7 @@ export default defineConfig<TestOptions>({
   reporter: [
     process.env.CI ? ["dot"] : ["list"],
     [
-      "@argos-ci/playwright/reporter",
+      "@argos-ci/playwright/reporter", 
       {
         // Upload to Argos on CI only.
         uploadToArgos: !!process.env.CI,
@@ -33,6 +33,7 @@ export default defineConfig<TestOptions>({
       : "http://localhost:4200/",
 
     trace: 'on-first-retry',
+    screenshot: "only-on-failure",
     actionTimeout: 20000,
     navigationTimeout: 25000,
     video: {
